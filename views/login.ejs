@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shortly | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+    <div class="bg-mesh bg-mesh-left"></div>
+    <div class="bg-mesh bg-mesh-right"></div>
+
+    <main class="container auth-wrap">
+        <section class="auth-card reveal-in">
+            <p class="eyebrow">Welcome Back</p>
+            <h1>Login to Shortly</h1>
+            <p class="hero-copy">Access your dashboard and keep your links organized.</p>
+
+            <% if (locals.error) { %>
+                <div class="error-box" role="alert"><%= error %></div>
+            <% } %>
+
+            <form action="/user/login" method="POST" class="stack-form">
+                <label for="email">Email</label>
+                <input id="email" type="email" required name="email" placeholder="you@example.com"/>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" required name="password" placeholder="Enter password"/>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p class="auth-footer">New here? <a href="/signup">Create an account</a></p>
+        </section>
+    </main>
+</body>
+</html>

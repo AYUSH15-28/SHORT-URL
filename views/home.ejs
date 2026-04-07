@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shortly | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-page">
+    <div class="bg-mesh bg-mesh-left"></div>
+    <div class="bg-mesh bg-mesh-right"></div>
+
+    <main class="container dashboard-shell">
+        <section class="hero">
+            <p class="eyebrow">Smart URL Management</p>
+            <h1>Craft clean links and track every click.</h1>
+            <p class="hero-copy">
+                Welcome<% if (locals.user && user.name) { %>, <%= user.name %><% } %>. Turn long URLs into short, memorable links and monitor performance in one place.
+            </p>
+        </section>
+
+        <section class="card form-card reveal-in">
+            <h2>Create New Short URL</h2>
+            <form method="POST" action="/url" class="stack-form">
+                <label for="url">Enter your original URL</label>
+                <div class="input-row">
+                    <input id="url" type="url" name="url" placeholder="https://example.com/very/long/path" required />
+                    <button type="submit">Generate</button>
+                </div>
+            </form>
+
+            <% if (locals.id) { %>
+                <div class="success-box" role="status" aria-live="polite">
+                    <span>URL generated successfully:</span>
+                    <a href="/url/<%= id %>" target="_blank" rel="noopener noreferrer">http://localhost:8001/url/<%= id %></a>
+                </div>
+            <% } %>
+        </section>
+
+        <section class="card table-card reveal-in">
+            <div class="table-head">
+                <h2>Your URLs</h2>
+                <p><%= locals.urls ? urls.length : 0 %> total links</p>
+            </div>
+
+            <% if (locals.urls && urls.length) { %>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Short Link</th>
+                                <th>Destination</th>
+                                <th>Clicks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% urls.forEach((url, index) => { %>
+                                <tr>
+                                    <td><%= index + 1 %></td>
+                                    <td>
+                                        <a href="/url/<%= url.shortId %>" target="_blank" rel="noopener noreferrer">
+                                            /url/<%= url.shortId %>
+                                        </a>
+                                    </td>
+                                    <td class="destination"><%= url.redirectUrl %></td>
+                                    <td><span class="pill"><%= url.visitHistory.length %></span></td>
+                                </tr>
+                            <% }); %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } else { %>
+                <div class="empty-state">
+                    <h3>No short URLs yet</h3>
+                    <p>Create your first one using the form above.</p>
+                </div>
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>
